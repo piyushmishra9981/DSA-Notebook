@@ -1,0 +1,86 @@
+/**
+ * Curated Interview Practice Prompts covering Conceptual, Pattern ID, Complexity, and Code Output.
+ * Plus dynamic follow-ups sourced directly from all 120 question solutions in the UI!
+ */
+export const INTERVIEW_PROMPTS = [
+  {
+    id: 'int-01',
+    type: 'Pattern ID',
+    difficulty: 'medium',
+    topic: 'Arrays / Subarray',
+    prompt: 'You must count subarrays summing to EXACTLY k, and the array contains negative numbers. Which pattern do you pick — and why does Sliding Window fail?',
+    answer: 'Use Prefix Sum + Frequency Hash Map (seeded with map[0] = 1). Sliding Window fails because negative numbers break monotonicity (expanding can decrease sum, shrinking can increase sum).',
+  },
+  {
+    id: 'int-02',
+    type: 'Conceptual',
+    difficulty: 'easy',
+    topic: 'Binary Search',
+    prompt: 'Why is `mid = l + (r - l) / 2` always recommended instead of `(l + r) / 2` in C++ interviews?',
+    answer: 'If l and r are large positive 32-bit ints, `l + r` can overflow INT_MAX (undefined behavior). Subtracting `r - l` first keeps the intermediate sum safely within range.',
+  },
+  {
+    id: 'int-03',
+    type: 'Pattern ID',
+    difficulty: 'medium',
+    topic: 'Heap vs Sorting',
+    prompt: 'A live stream emits millions of scores and asks for the Top 10 largest at any second. Which data structure wins and what is the complexity?',
+    answer: 'Maintain a MIN-Heap of size K=10! Push each score and pop whenever size > 10. Time per insert is O(log K) ≈ O(1), space is O(K), and top() gives the 10th largest instantly.',
+  },
+  {
+    id: 'int-04',
+    type: 'Conceptual',
+    difficulty: 'medium',
+    topic: 'Graphs',
+    prompt: 'Contrast Undirected Cycle Detection vs Directed Cycle Detection. Why can’t you use the exact same `v != parent` rule on both?',
+    answer: 'In undirected graphs, a non-parent visited neighbor proves a cycle. In directed graphs, two paths can converge on the same visited node (diamond DAG) without forming a cycle — you need 3-color recursion state or Kahn’s in-degree algorithm!',
+  },
+  {
+    id: 'int-05',
+    type: 'Code Output',
+    difficulty: 'medium',
+    topic: 'Dynamic Programming',
+    prompt: 'In Coin Change on `coins = [1, 3, 4], amount = 6`, what does Greedy return vs Dynamic Programming?',
+    answer: 'Greedy picks 4 + 1 + 1 = 3 coins (suboptimal!). DP finds 3 + 3 = 2 coins (optimal!). Always test arbitrary denominations before assuming Greedy works.',
+  },
+  {
+    id: 'int-06',
+    type: 'Complexity',
+    difficulty: 'medium',
+    topic: 'Dynamic Programming',
+    prompt: 'In 0/1 Knapsack (Partition Equal Subset Sum), what breaks if your 1D inner sum loop runs FORWARD instead of BACKWARD?',
+    answer: 'Running forward reads already-updated `dp[s - x]` from the CURRENT iteration — silently allowing you to reuse the same array element unlimited times (solving Unbounded Knapsack instead of 0/1!).',
+  },
+  {
+    id: 'int-07',
+    type: 'Pattern ID',
+    difficulty: 'medium',
+    topic: 'Graphs',
+    prompt: 'You need minimum minutes for fire/rot spreading simultaneously from 3 cells on an unweighted grid. Do you pick DFS, Single-Source BFS, or Multi-Source BFS?',
+    answer: 'Multi-Source BFS! Seed all 3 starting cells into the queue at minute 0. DFS cannot track simultaneous wave fronts, and Single-Source BFS takes multiple passes.',
+  },
+  {
+    id: 'int-08',
+    type: 'Conceptual',
+    difficulty: 'hard',
+    topic: 'Backtracking vs Graph DFS',
+    prompt: 'Why does Word Search restore `board[r][c] = originalChar` after recursion, while Number of Islands leaves cells permanently marked `"0"`?',
+    answer: 'Number of Islands counts each connected cell once globally. Word Search only forbids reusing a cell inside ONE single path — a failed branch must restore the cell so alternate paths can still step through it!',
+  },
+  {
+    id: 'int-09',
+    type: 'Complexity',
+    difficulty: 'easy',
+    topic: 'Stack & Queue',
+    prompt: 'How can `pop()` in Implement Queue Using Two Stacks be amortized O(1) even though its inner while loop looks O(n)?',
+    answer: 'Every element is pushed to `inStack` once, transferred to `outStack` at most ONCE (only when `outStack` is empty), and popped once — 3 total operations per element = O(1) amortized.',
+  },
+  {
+    id: 'int-10',
+    type: 'Conceptual',
+    difficulty: 'medium',
+    topic: 'BST',
+    prompt: 'Give a 3-node counterexample where local check `left < node < right` wrongly calls an invalid tree a valid BST.',
+    answer: 'Root = 5, right child = 7, right->left child = 3! 3 < 7 passes locally, yet 3 < 5 violates root 5’s right-subtree invariant. Always pass strict (min, max) bounds down!',
+  },
+]

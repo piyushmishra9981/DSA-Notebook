@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-navy-950: #050a18;
+  --color-navy-900: #070d1d;
+  --color-navy-850: #0b1224;
+  --color-navy-800: #101930;
+  --color-navy-750: #15203b;
+  --color-navy-700: #1c294a;
+
+  --color-accent-blue: #3b82f6;
+  --color-accent-blue-light: #60a5fa;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-violet-light: #a78bfa;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: #050a18;
+    --bg-sidebar: #070d1d;
+    --bg-surface: #0b1224;
+    --bg-surface-elevated: #101930;
+    --border-subtle: rgba(148, 163, 184, 0.12);
+    --border-hover: rgba(96, 165, 250, 0.35);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(ellipse 80% 45% at 20% -5%, rgba(59, 130, 246, 0.12), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 88% 0%, rgba(139, 92, 246, 0.10), transparent 55%);
+    background-attachment: fixed;
+    overflow-x: clip;
+  }
+
+  #root {
+    min-block-size: 100dvh;
+    overflow-x: clip;
+  }
+
+  /* Crisp accessible focus indicators */
+  :focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+
+  /* Subtle dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 116, 139, 0.35);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(148, 163, 184, 0.55);
+  }
+}
+
+/* Reusable premium glass/surface helpers */
+@layer components {
+  .surface-card {
+    background: linear-gradient(180deg, rgba(16, 25, 48, 0.78) 0%, rgba(11, 18, 36, 0.92) 100%);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 10px 30px -15px rgba(2, 6, 23, 0.65);
+  }
+
+  .surface-card-interactive {
+    background: linear-gradient(180deg, rgba(16, 25, 48, 0.78) 0%, rgba(11, 18, 36, 0.92) 100%);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 10px 30px -15px rgba(2, 6, 23, 0.65);
+    transition:
+      border-color 180ms ease,
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .surface-card-interactive:hover {
+    border-color: rgba(96, 165, 250, 0.38);
+    box-shadow:
+      0 14px 36px -14px rgba(59, 130, 246, 0.22),
+      0 0 0 1px rgba(139, 92, 246, 0.12);
+    transform: translateY(-1px);
+  }
+
+  .brand-gradient-text {
+    background: linear-gradient(120deg, #93c5fd 0%, #60a5fa 45%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .brand-gradient-bg {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+  }
+
+  .responsive-phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1rem;
+  }
+}
+
+/* Practice workspace and embedded content responsive containment */
+.practice-page,
+.practice-page * {
+  min-width: 0;
+}
+
+.practice-page pre,
+.practice-page code,
+.practice-page table,
+.practice-page svg {
+  max-width: 100%;
+}
+
+.practice-tabs {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.practice-tabs button {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 639px) {
+  .practice-top-nav,
+  .practice-jump-controls,
+  .practice-actions,
+  .practice-sr-controls,
+  .practice-bottom-nav {
+    width: 100%;
+  }
+
+  .practice-jump-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.25rem 2.25rem;
+  }
+
+  .practice-jump-select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .practice-actions {
+    align-items: stretch;
+  }
+
+  .practice-bookmark {
+    flex: 1 1 7rem;
+  }
+
+  .practice-self-assessment label {
+    width: 100%;
+  }
+
+  .practice-sr-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .practice-sr-controls > span {
+    grid-column: 1 / -1;
+  }
+
+  .practice-sr-controls button {
+    width: 100%;
+  }
+
+  .practice-tabs {
+    margin-inline: -1px;
+  }
+
+  .practice-bottom-nav > a {
+    width: 100%;
+    max-width: none;
+  }
+
+  .practice-question-card {
+    border-radius: 1rem;
+  }
+}
+
+@media (max-width: 379px) {
+  .practice-jump-controls {
+    grid-template-columns: minmax(0, 1fr) 2.25rem 2.25rem;
+  }
+
+  .practice-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .practice-actions .practice-bookmark,
+  .practice-actions > div {
+    width: 100%;
+  }
+
+  .practice-actions select {
+    width: 100%;
+  }
+}
+
+/* Native <dialog> modal scroll containment */
+dialog.app-modal {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-width: min(28rem, calc(100dvw - 2rem));
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.app-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.app-modal::backdrop {
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native <dialog> mobile navigation drawer with scroll-snap swipe gesture */
+.mobile-drawer {
+  --drawer-width: min(18.5rem, 84dvw, calc(100dvw - 2rem));
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+.mobile-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+.mobile-drawer::backdrop {
+  background: #020617;
+  opacity: calc(var(--drawer-backdrop) * 0.74);
+  backdrop-filter: blur(calc(var(--drawer-backdrop) * 4px));
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.mobile-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.mobile-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.mobile-drawer-scroller::after {
+  content: '';
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.mobile-drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  background: linear-gradient(180deg, #070e20 0%, #050a18 100%);
+  border-inline-end: 1px solid rgba(148, 163, 184, 0.14);
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: thin;
+}
+
+@supports (animation-timeline: scroll()) {
+  .mobile-drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .mobile-drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
