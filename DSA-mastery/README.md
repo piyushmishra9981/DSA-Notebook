@@ -1,4 +1,4 @@
-# DSA Mastery — Placement 2029
+# DSA Mastery — Placement
 
 A dark-themed, beginner-friendly Data Structures & Algorithms learning platform built with **React 19, Vite, Tailwind CSS v4, React Router v7, and Lucide React**.
 
